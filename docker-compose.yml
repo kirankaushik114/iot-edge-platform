@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  api:
+    image: iot-api
+    ports:
+      - "8000:8000"
+    depends_on:
+      - opcua
+
+  opcua:
+    image: iot-opcua
+    ports:
+      - "4840:4840"

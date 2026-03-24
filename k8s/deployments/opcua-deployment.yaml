@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: opcua-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: opcua
+  template:
+    metadata:
+      labels:
+        app: opcua
+    spec:
+      containers:
+      - name: opcua
+        image: iot-opcua
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 4840
